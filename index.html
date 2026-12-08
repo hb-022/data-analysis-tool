@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AmethIntel Data Analysis Tool (v1.0)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>AmethIntel Data Analysis Tool</h1>
+      <p class="subtitle">Upload a clinical-trials CSV. All analysis runs locally in your browser — nothing is uploaded to a server.</p>
+    </header>
+
+    <section class="panel controls" aria-label="Controls">
+      <div class="field">
+        <label for="fileInput">CSV file</label>
+        <div class="file-row">
+          <input id="fileInput" name="fileInput" type="text" placeholder="Select a CSV file..." readonly />
+          <input id="filePicker" type="file" accept=".csv,text/csv" hidden />
+          <button id="browseBtn" type="button">Browse</button>
+        </div>
+        <div class="hint">CSV files only.</div>
+      </div>
+
+      <div class="field">
+        <label for="graphType">Graph type</label>
+        <select id="graphType">
+          <option value="trialsByYear">Trials by Year</option>
+          <option value="trialsByPhase">Trials by Phase</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="trialType">Trial type</label>
+        <select id="trialType">
+          <option value="all">All</option>
+          <option value="drug">Intervention > Drug</option>
+          <option value="diagnostics">Intervention > Diagnostics</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="analyzeBtn" type="button" class="primary">Analyze</button>
+        <button id="exportBtn" type="button" class="secondary" disabled>Export Cleaned CSV</button>
+      </div>
+    </section>
+
+    <section class="panel feedback" aria-live="polite">
+      <div id="errorToast" class="toast toast-error" role="alert" hidden></div>
+      <div id="qcBanner" class="banner banner-warning" hidden></div>
+      <div id="status" class="status" hidden></div>
+    </section>
+
+    <section class="panel results" aria-label="Results">
+      <div class="results-top">
+        <h2>Data preview</h2>
+        <div id="previewMeta" class="meta"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="previewTable" class="preview" aria-label="Preview table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="chart-wrap" aria-label="Chart">
+        <canvas id="chartCanvas" width="900" height="420"></canvas>
+        <div id="emptyState" class="empty" hidden>No data found for the selected criteria.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Built for internal use • AmethIntel Data Analysis Tool v1.0</span>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
